@@ -6,7 +6,11 @@ app: basalisk
 repo: hollis-skunkworks/basalisk
 artifact: {name: "basalisk-{sha12}", tarball: "basalisk_{version}_{os}_{arch}.tar.gz", sums: SHA256SUMS}
 targets:
-  # The Cerberus resource `basalisk` runs ~/.local/bin/basalisk with BASALISK_DATA_DIR set in its env file.
+  # Every *.db under the data dir is listed in preflight; a missing one is skipped by fleet-install.
+  # scripts/predeploy-stores refuses a deploy when the live data dir holds a store not listed here.
+  # A new module store also goes into the host backup sources (tell the Cerberus Lead).
+
+  # Cerberus-managed: resource `basalisk` runs ~/.local/bin/basalisk with BASALISK_DATA_DIR in its env file.
   - id: linux-basalisk
     when: {os: linux, arch: amd64}
     binary: basalisk
@@ -14,7 +18,58 @@ targets:
     symlinks:
       - path: ~/.local/bin/basalisk
     preflight:
-      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/surface.db, dest: "{backup_dir}/basalisk.pre-{version}.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/surface.db, dest: "{backup_dir}/basalisk-{version}/surface.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/chat.db, dest: "{backup_dir}/basalisk-{version}/chat.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/agents/basalisk/nanite.db, dest: "{backup_dir}/basalisk-{version}/agents-basalisk-nanite.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/agents/desk/nanite.db, dest: "{backup_dir}/basalisk-{version}/agents-desk-nanite.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/align/align.db, dest: "{backup_dir}/basalisk-{version}/modules-align-align.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/approvals/approvals.db, dest: "{backup_dir}/basalisk-{version}/modules-approvals-approvals.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/assist/assist.db, dest: "{backup_dir}/basalisk-{version}/modules-assist-assist.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/builder/builder.db, dest: "{backup_dir}/basalisk-{version}/modules-builder-builder.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/design/design.db, dest: "{backup_dir}/basalisk-{version}/modules-design-design.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/diagram/diagram.db, dest: "{backup_dir}/basalisk-{version}/modules-diagram-diagram.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/drafts/drafts.db, dest: "{backup_dir}/basalisk-{version}/modules-drafts-drafts.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/files/files.db, dest: "{backup_dir}/basalisk-{version}/modules-files-files.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/frag/frag.db, dest: "{backup_dir}/basalisk-{version}/modules-frag-frag.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/ops/ops.db, dest: "{backup_dir}/basalisk-{version}/modules-ops-ops.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/projects/projects.db, dest: "{backup_dir}/basalisk-{version}/modules-projects-projects.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/reader/reader.db, dest: "{backup_dir}/basalisk-{version}/modules-reader-reader.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/scratch/scratch.db, dest: "{backup_dir}/basalisk-{version}/modules-scratch-scratch.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/trackers/trackers.db, dest: "{backup_dir}/basalisk-{version}/modules-trackers-trackers.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/work/work.db, dest: "{backup_dir}/basalisk-{version}/modules-work-work.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk-desk/modules/workflows/workflows.db, dest: "{backup_dir}/basalisk-{version}/modules-workflows-workflows.db"}
     restart:
       - {via: cerberus, resource: basalisk, verb: reload, run: true}
+    health: {url: "http://127.0.0.1:8190/healthz", expect_status: [200], timeout: 60s}
+
+  # systemd user unit basalisk.service (no Cerberus), data in ~/.local/share/basalisk.
+  - id: linux-basalisk-systemd
+    when: {os: linux, arch: amd64}
+    binary: basalisk
+    install_root: ~/.local/share/fleet/releases/basalisk
+    symlinks:
+      - path: ~/.local/bin/basalisk
+    preflight:
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/surface.db, dest: "{backup_dir}/basalisk-{version}/surface.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/chat.db, dest: "{backup_dir}/basalisk-{version}/chat.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/agents/basalisk/nanite.db, dest: "{backup_dir}/basalisk-{version}/agents-basalisk-nanite.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/agents/desk/nanite.db, dest: "{backup_dir}/basalisk-{version}/agents-desk-nanite.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/align/align.db, dest: "{backup_dir}/basalisk-{version}/modules-align-align.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/approvals/approvals.db, dest: "{backup_dir}/basalisk-{version}/modules-approvals-approvals.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/assist/assist.db, dest: "{backup_dir}/basalisk-{version}/modules-assist-assist.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/builder/builder.db, dest: "{backup_dir}/basalisk-{version}/modules-builder-builder.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/design/design.db, dest: "{backup_dir}/basalisk-{version}/modules-design-design.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/diagram/diagram.db, dest: "{backup_dir}/basalisk-{version}/modules-diagram-diagram.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/drafts/drafts.db, dest: "{backup_dir}/basalisk-{version}/modules-drafts-drafts.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/files/files.db, dest: "{backup_dir}/basalisk-{version}/modules-files-files.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/frag/frag.db, dest: "{backup_dir}/basalisk-{version}/modules-frag-frag.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/ops/ops.db, dest: "{backup_dir}/basalisk-{version}/modules-ops-ops.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/projects/projects.db, dest: "{backup_dir}/basalisk-{version}/modules-projects-projects.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/reader/reader.db, dest: "{backup_dir}/basalisk-{version}/modules-reader-reader.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/scratch/scratch.db, dest: "{backup_dir}/basalisk-{version}/modules-scratch-scratch.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/trackers/trackers.db, dest: "{backup_dir}/basalisk-{version}/modules-trackers-trackers.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/work/work.db, dest: "{backup_dir}/basalisk-{version}/modules-work-work.db"}
+      - {kind: sqlite_backup, db: ~/.local/share/basalisk/modules/workflows/workflows.db, dest: "{backup_dir}/basalisk-{version}/modules-workflows-workflows.db"}
+    restart:
+      - {via: systemd-user, unit: basalisk.service, run: true}
     health: {url: "http://127.0.0.1:8190/healthz", expect_status: [200], timeout: 60s}
