@@ -1,4 +1,6 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs"
+import { createHash } from "node:crypto"
+import { createRequire } from "node:module"
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 import tailwindcss from "@tailwindcss/vite"
 import { surfacePage } from "@hollis-labs/surface-page/vite"
@@ -20,6 +22,19 @@ export default defineConfig({
   root,
   base: "/",
   plugins: [
+    {
+      name: "surface-build-evidence",
+      generateBundle() {
+        const require = createRequire(import.meta.url)
+        const page = JSON.parse(readFileSync(require.resolve("@hollis-labs/surface-page/package.json"), "utf8"))
+        const theme = readFileSync(resolve(root, "src/components/surface.css"))
+        this.emitFile({
+          type: "asset",
+          fileName: "surface-build.json",
+          source: JSON.stringify({ surface_version: page.version, theme_sha256: createHash("sha256").update(theme).digest("hex") }) + "\n",
+        })
+      },
+    },
     tailwindcss(),
     surfacePage(),
     {
