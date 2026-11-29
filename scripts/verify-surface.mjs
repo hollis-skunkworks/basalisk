@@ -13,13 +13,22 @@ export function checkPins(pkg, npmLock, uiLock, goMod, page, requiredItems) {
   if (!/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(version ?? "")) throw new Error("surface-page must use an exact released version")
   const wanted = `v${version}`
   if (uiLock.registry !== registry || uiLock.ref !== wanted) throw new Error(`ui.lock.json must use the upstream Surface registry at ${wanted}`)
-  if (uiLock.uiDir !== "web/src/components/ui" || (uiLock.themeDir && uiLock.themeDir !== "web/src/components")) throw new Error("unexpected component/theme destination in ui.lock.json")
+  if (uiLock.uiDir !== "web/src/components/ui" || (Object.hasOwn(uiLock, "themeDir") && uiLock.themeDir !== "web/src/components")) throw new Error("unexpected component/theme destination in ui.lock.json")
+  const themeFiles = Object.keys(uiLock.items?.theme?.files ?? {})
+  if (themeFiles.length !== 1 || themeFiles[0] !== "web/src/components/surface.css") throw new Error("theme must lock the actual imported web/src/components/surface.css")
+  // A require line is not the selected code when a replace directive overrides it.
+  const goSource = goMod.replace(/\/\/[^\n]*/g, "")
+  for (const replacement of goSource.matchAll(/\breplace\s*(\([\s\S]*?\)|[^\n]+)/g)) {
+    if (/(?:^|[\n(])\s*github\.com\/hollis-labs\/surface(?:\s|$)/.test(replacement[1])) throw new Error("go.mod must not replace the pinned Surface release")
+  }
   const goVersion = goMod.match(/^\s*github\.com\/hollis-labs\/surface\s+(v[^\s]+)\s*(?:\/\/.*)?$/m)?.[1]
   if (goVersion !== wanted) throw new Error(`go.mod Surface ${goVersion ?? "missing"} differs from ${wanted}`)
   const direct = { ...pkg.dependencies, ...pkg.devDependencies }
   if (direct[`${prefix}ui`] !== version) throw new Error(`surface-ui must be pinned to ${version}`)
   for (const [name, pin] of Object.entries(direct)) {
     if (!name.startsWith(prefix)) continue
+    const rootPin = { ...npmLock.packages?.[""]?.dependencies, ...npmLock.packages?.[""]?.devDependencies }[name]
+    if (rootPin !== pin) throw new Error(`package-lock.json root declaration differs for ${name}`)
     if (pin !== version) throw new Error(`${name} must be pinned to ${version}, got ${pin}`)
     if (npmLock.packages?.[`node_modules/${name}`]?.version !== version) throw new Error(`package-lock.json has a stale ${name}`)
   }

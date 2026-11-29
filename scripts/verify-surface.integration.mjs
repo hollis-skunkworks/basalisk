@@ -25,6 +25,27 @@ try {
   cpSync(join(root, "web/src/components"), join(dir, "web/src/components"), { recursive: true })
   symlinkSync(join(root, "node_modules"), join(dir, "node_modules"), "junction")
   check("clean pinned release", true)
+  const lockedTheme = read("ui.lock.json")
+  const decoyLock = JSON.parse(lockedTheme)
+  const importedTheme = read("web/src/components/surface.css")
+  decoyLock.themeDir = ""
+  decoyLock.items.theme.files = { "surface.css": decoyLock.items.theme.files["web/src/components/surface.css"] }
+  write("surface.css", importedTheme)
+  write("web/src/components/surface.css", "/* stale imported theme */\n")
+  write("ui.lock.json", JSON.stringify(decoyLock))
+  check("empty themeDir decoy rejected", false, "destination")
+  write("ui.lock.json", lockedTheme)
+  write("web/src/components/surface.css", importedTheme)
+  const goMod = read("go.mod")
+  write("go.mod", goMod + "\nreplace github.com/hollis-labs/surface => ../different-surface\n")
+  check("Go replacement rejected", false, "must not replace")
+  write("go.mod", goMod)
+  const originalNpmLock = read("package-lock.json")
+  const npmLock = JSON.parse(originalNpmLock)
+  npmLock.packages[""].dependencies["@hollis-labs/surface-page"] = "0.0.1"
+  write("package-lock.json", JSON.stringify(npmLock))
+  check("npm root declaration mismatch rejected", false, "root declaration")
+  write("package-lock.json", originalNpmLock)
   const component = "web/src/components/ui/button.tsx"
   const original = read(component)
   write(component, original + "\n// edited copy\n")
