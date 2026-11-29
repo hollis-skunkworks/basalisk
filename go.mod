@@ -9,7 +9,7 @@ tool (
 
 require (
 	github.com/hollis-labs/substrate v0.1.1-0.20261123012010-9ce0ebfd5a65
-	github.com/hollis-labs/surface v0.24.0
+	github.com/hollis-labs/surface v0.25.0
 )
 
 require (
@@ -39,7 +39,7 @@ require (
 	github.com/hollis-labs/libs/agent/chat v0.2.0 // indirect
 	github.com/hollis-labs/libs/agent/core v0.5.0 // indirect
 	github.com/hollis-labs/libs/agent/desk v0.1.0 // indirect
-	github.com/hollis-labs/libs/agent/steer v0.1.0 // indirect
+	github.com/hollis-labs/libs/agent/steer v0.2.0 // indirect
 	github.com/hollis-labs/libs/agent/trace v0.2.0 // indirect
 	github.com/hollis-labs/libs/app/app-host v0.1.0 // indirect
 	github.com/hollis-labs/libs/core/panics v0.1.0 // indirect
@@ -54,7 +54,7 @@ require (
 	github.com/hollis-labs/libs/security/redact v0.2.0 // indirect
 	github.com/hollis-labs/libs/security/secrets v0.1.0 // indirect
 	github.com/hollis-labs/libs/ui/ui-go v0.4.0 // indirect
-	github.com/hollis-labs/nanite v0.16.0 // indirect
+	github.com/hollis-labs/nanite v0.19.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/invopop/jsonschema v0.14.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
