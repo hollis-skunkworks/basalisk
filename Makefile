@@ -6,7 +6,7 @@ APP     := cmd/basalisk/surface.yaml
 .PHONY: build generate binary test vet typecheck scan
 
 # The page and the binary: bin/basalisk.
-build: node_modules
+build: ui-verify
 	$(SURFACE) build -f $(APP)
 
 # Regenerate the wiring after editing cmd/basalisk/surface.yaml.
@@ -32,3 +32,7 @@ typecheck: node_modules
 
 scan:
 	python3 scripts/scan-public --ref HEAD
+
+.PHONY: ui-verify
+ui-verify: node_modules
+	npm run ui:verify

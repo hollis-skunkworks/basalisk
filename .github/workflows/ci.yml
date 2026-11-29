@@ -16,6 +16,9 @@ jobs:
       - name: hygiene (secrets, hosts, private paths; tree and history), before anything is built
         run: python3 scripts/scan-public --ref HEAD
       - run: npm ci
+      - run: npm run test:ui-gate
+      - run: npm run ui:verify
+      - run: npm run test:ui-copies
       - name: Generated wiring is current
         run: |
           make generate
