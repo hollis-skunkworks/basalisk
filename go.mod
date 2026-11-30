@@ -9,7 +9,7 @@ tool (
 
 require (
 	github.com/hollis-labs/substrate v0.1.1-0.20261129211305-786189ce2e4c
-	github.com/hollis-labs/surface v0.26.0
+	github.com/hollis-labs/surface v0.27.0
 )
 
 require (
