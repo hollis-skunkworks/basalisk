@@ -8,8 +8,8 @@ tool (
 )
 
 require (
-	github.com/hollis-labs/substrate v0.1.1-0.20261130200758-147f32dc0b5f
-	github.com/hollis-labs/surface v0.28.6
+	github.com/hollis-labs/substrate v0.1.1-0.20261201061028-6f985c952f12
+	github.com/hollis-labs/surface v0.28.9
 )
 
 require (
@@ -36,7 +36,7 @@ require (
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 // indirect
 	github.com/hollis-labs/libs/agent/agentdir v0.6.0 // indirect
-	github.com/hollis-labs/libs/agent/chat v0.2.0 // indirect
+	github.com/hollis-labs/libs/agent/chat v0.4.0 // indirect
 	github.com/hollis-labs/libs/agent/core v0.5.0 // indirect
 	github.com/hollis-labs/libs/agent/desk v0.1.0 // indirect
 	github.com/hollis-labs/libs/agent/steer v0.2.0 // indirect
@@ -54,7 +54,7 @@ require (
 	github.com/hollis-labs/libs/security/redact v0.2.0 // indirect
 	github.com/hollis-labs/libs/security/secrets v0.1.0 // indirect
 	github.com/hollis-labs/libs/ui/ui-go v0.5.0 // indirect
-	github.com/hollis-labs/nanite v0.20.0 // indirect
+	github.com/hollis-labs/nanite v0.21.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/invopop/jsonschema v0.14.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
@@ -121,5 +121,6 @@ require (
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.12.1 // indirect
 	modernc.org/sqlite v1.60.1 // indirect
+	mvdan.cc/sh/v3 v3.14.1 // indirect
 	rsc.io/qr v0.2.0 // indirect
 )
