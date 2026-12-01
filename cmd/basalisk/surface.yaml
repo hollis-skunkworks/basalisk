@@ -4,6 +4,7 @@
 app: basalisk
 title: Basalisk
 addr: 127.0.0.1:8190
+auth: identity
 modules:
   - notes
   - files

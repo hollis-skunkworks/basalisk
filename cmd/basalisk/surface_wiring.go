@@ -35,7 +35,7 @@ import (
 const (
 	surfaceApp   = "basalisk"
 	surfaceTitle = "Basalisk"
-	surfaceAuth  = ""
+	surfaceAuth  = "identity"
 )
 
 // surfaceModules is the start order.
