@@ -24,6 +24,7 @@ import m22 from "@surface/modules/chat"
 import m23 from "@surface/modules/builder"
 import m24 from "@surface/modules/workbench"
 import m25 from "@surface/modules/workflows"
+import m26 from "@surface/modules/browserlive"
 
 export const app = { name: "basalisk", title: "Basalisk" }
 
@@ -52,4 +53,5 @@ export const modules: Record<string, ModuleWeb> = {
   "builder": m23,
   "workbench": m24,
   "workflows": m25,
+  "browserlive": m26,
 }
