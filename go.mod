@@ -8,8 +8,8 @@ tool (
 )
 
 require (
-	github.com/hollis-labs/substrate v0.1.1-0.20261129211305-786189ce2e4c
-	github.com/hollis-labs/surface v0.28.1
+	github.com/hollis-labs/substrate v0.1.1-0.20261130200758-147f32dc0b5f
+	github.com/hollis-labs/surface v0.28.2
 )
 
 require (
@@ -54,7 +54,7 @@ require (
 	github.com/hollis-labs/libs/security/redact v0.2.0 // indirect
 	github.com/hollis-labs/libs/security/secrets v0.1.0 // indirect
 	github.com/hollis-labs/libs/ui/ui-go v0.5.0 // indirect
-	github.com/hollis-labs/nanite v0.19.0 // indirect
+	github.com/hollis-labs/nanite v0.20.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/invopop/jsonschema v0.14.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
