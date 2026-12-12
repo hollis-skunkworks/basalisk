@@ -2,7 +2,7 @@
 """Refuse a deploy when the live data dir holds a SQLite store the target's preflight does not back up.
 
 Run on the host, before fleet-install, with the deploy.yaml being deployed:
-    scripts/predeploy-stores --target linux-basalisk [--deploy deploy.yaml]
+    scripts/predeploy-stores --target linux-basalisk-systemd [--deploy deploy.yaml]
     ssh <host> python3 - --target linux-basalisk-systemd --deploy-text "$(cat deploy.yaml)" < scripts/predeploy-stores
 Exit 0: every live *.db is listed. Exit 1: some are not (listed); add them to deploy.yaml, and tell the
 Cerberus Lead so the host backup sources include them. Exit 2: usage or descriptor error.
