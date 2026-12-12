@@ -29,4 +29,5 @@ Data lives under `$XDG_DATA_HOME/surface/basalisk`, or `BASALISK_DATA_DIR`. The 
 ## Releases and deploys
 
 `build.yml` builds on the build runner on push to `main` (Substrate `go-app-build`). `deploy.yaml` lets
-`fleet-install deploy basalisk --target linux-basalisk` install the binary and restart it through Cerberus.
+`fleet-install deploy basalisk --target linux-basalisk-systemd` install the binary and restart its systemd user
+unit. This build deploys to one instance only; the other host's Basalisk runs a different build line (2026-12-12).
