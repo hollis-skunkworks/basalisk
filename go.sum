@@ -105,8 +105,8 @@ github.com/hollis-labs/nanite v0.21.0 h1:6+iVFquSLkcoSsjQ+L/rmjQaQrbXYFMEAdPjRjM
 github.com/hollis-labs/nanite v0.21.0/go.mod h1:058OtBd8C2g39yprCONlI3UO0pCpEhOXbdHW3CO2PwM=
 github.com/hollis-labs/substrate v0.1.1-0.20261201061028-6f985c952f12 h1:Y4tEVZDxEoWBUCMuAzvJHmVQtrVI0MVZYgIEBogMBLA=
 github.com/hollis-labs/substrate v0.1.1-0.20261201061028-6f985c952f12/go.mod h1:hdokO/7sysmF+Pv2ryqvgOmk8gHTdBduf5oye8Ze/pM=
-github.com/hollis-labs/surface v0.28.10 h1:X+CXJm//nQjSHZAqqpmWM6PA7IeW/qot0JkESjRxnV8=
-github.com/hollis-labs/surface v0.28.10/go.mod h1:NHYOTNfcK5gtkphyNS5pnL5oI8InEmOEqy/L8Lkzp3A=
+github.com/hollis-labs/surface v0.28.11 h1:gWRDzhuIbWwNhlUdBtt//vzQvz0SwKqc5/cyz7uZhvk=
+github.com/hollis-labs/surface v0.28.11/go.mod h1:NHYOTNfcK5gtkphyNS5pnL5oI8InEmOEqy/L8Lkzp3A=
 github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
 github.com/invopop/jsonschema v0.14.0 h1:MHQqLhvpNUZfw+hM3AZDYK7jxO8FZoQeQM77g8iyZjg=
